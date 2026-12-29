@@ -1613,6 +1613,7 @@
     <addaction name="actionSearch_Instructions"/>
     <addaction name="actionDissect_Code"/>
     <addaction name="actionDissect_Mono"/>
+    <addaction name="actionDissect_GameMaker"/>
     <addaction name="actionStructures"/>
     <addaction name="actionLibpince_Engine"/>
    </widget>
@@ -1738,6 +1739,11 @@
   <action name="actionDissect_Mono">
    <property name="text">
     <string>Dissect &amp;Mono/IL2CPP</string>
+   </property>
+  </action>
+  <action name="actionDissect_GameMaker">
+   <property name="text">
+    <string>Dissect &amp;GameMaker</string>
    </property>
   </action>
   <action name="actionReferenced_Strings">

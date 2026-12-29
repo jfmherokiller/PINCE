@@ -22,7 +22,7 @@ from GUI.Widgets.Structures.StructuresWindow import StructuresWindow
 from GUI.Widgets.Structures.StructureViewDialog import StructureViewDialog
 from GUI.Widgets.TrackSelector.TrackSelector import TrackSelectorDialog
 from GUI.Widgets.TrackWatchpoint.TrackWatchpoint import TrackWatchpointWidget
-from libpince import debugcore, monocore, scancore, speedhack, typedefs, utils
+from libpince import debugcore, gmcore, monocore, scancore, speedhack, typedefs, utils
 from libpince.libmemscan.memscan import DataType, BytePattern
 from libpince.scancore import memscan
 from libpince.utils import logger
@@ -1536,6 +1536,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     # Changes appearance whenever a new process is created or attached
     def on_new_process(self) -> None:
         monocore.reset()
+        gmcore.reset()
         name = utils.get_process_name(debugcore.currentpid)
         self.label_SelectedProcess.setText(str(debugcore.currentpid) + " - " + name)
         self.is_wine_process = utils.is_wine_process(debugcore.currentpid)
@@ -1586,6 +1587,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
     def on_inferior_exit(self) -> None:
         monocore.reset()
+        gmcore.reset()
         if debugcore.currentpid == -1:
             self.memory_view_window.close()
         if self.speedhack is not None:

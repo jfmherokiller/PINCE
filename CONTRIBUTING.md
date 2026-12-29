@@ -14,6 +14,7 @@
   - [debugcore.py](./libpince/debugcore.py) - Everything related to communicating with GDB and debugging
   - [scancore.py](./libpince/scancore.py) - Everything related to the variable scanning backend
   - [monocore.py](./libpince/monocore.py) - Everything related to dissecting the Mono/IL2CPP managed runtime
+  - [gmcore.py](./libpince/gmcore.py) - Everything related to dissecting GameMaker runner games
   - [speedhack.py](./libpince/speedhack.py) - Everything related to speedhack functionality for Linux native and WINE/Proton processes
   - [utils.py](./libpince/utils.py) - Contains generic utility functions such as parsing, file creation, process querying etc
   - [typedefs.py](./libpince/typedefs.py) - Contains shared constants and data types, including the self-contained value type classes and their serialization

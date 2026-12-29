@@ -20,6 +20,7 @@ from GUI.Widgets.LogFile.LogFile import LogFileWidget
 from GUI.Widgets.ManualAddress.ManualAddress import ManualAddressDialog
 from GUI.Widgets.MemoryRegions.MemoryRegions import MemoryRegionsWidget
 from GUI.Widgets.MemoryView.Form.MemoryViewWindow import Ui_MainWindow_MemoryView
+from GUI.Widgets.GameMakerDissect.GameMakerDissect import GameMakerDissectDialog
 from GUI.Widgets.MonoDissect.MonoDissect import MonoDissectDialog
 from GUI.Widgets.ReferencedCalls.ReferencedCalls import ReferencedCallsWidget
 from GUI.Widgets.ReferencedStrings.ReferencedStrings import ReferencedStringsWidget
@@ -31,7 +32,7 @@ from GUI.Widgets.Structures.StructureEditorDialog import StructureEditorDialog
 from GUI.Widgets.Structures.StructureViewDialog import StructureViewDialog
 from GUI.Widgets.TraceInstructions.TraceInstructionsWindow import TraceInstructionsWindow
 from GUI.Widgets.TrackBreakpoint.TrackBreakpoint import TrackBreakpointWidget
-from libpince import debugcore, monocore, typedefs, utils
+from libpince import debugcore, gmcore, monocore, typedefs, utils
 from libpince.utils import logger
 from tr.tr import TranslationConstants as tr
 from time import time
@@ -159,6 +160,7 @@ class MemoryViewWindow(QMainWindow, Ui_MainWindow_MemoryView):
         self.actionSearch_Instructions.triggered.connect(self.actionSearch_Instructions_triggered)
         self.actionDissect_Code.triggered.connect(self.actionDissect_Code_triggered)
         self.actionDissect_Mono.triggered.connect(self.actionDissect_Mono_triggered)
+        self.actionDissect_GameMaker.triggered.connect(self.actionDissect_GameMaker_triggered)
         self.actionStructures.triggered.connect(self.actionStructures_triggered)
         self.actionLibpince_Engine.triggered.connect(self.actionLibpince_Engine_triggered)
 
@@ -1782,6 +1784,25 @@ class MemoryViewWindow(QMainWindow, Ui_MainWindow_MemoryView):
         mono_dialog.export_structure_requested.connect(self._export_mono_structure)
         mono_dialog.view_structure_requested.connect(self._view_mono_structure)
         mono_dialog.show()
+
+    def actionDissect_GameMaker_triggered(self) -> None:
+        if debugcore.currentpid == -1:
+            return
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            runtime, error = gmcore.init_gamemaker(), None
+        except gmcore.GameMakerError as exception:
+            runtime, error = None, exception
+        finally:
+            QApplication.restoreOverrideCursor()
+        if runtime is None:
+            QMessageBox.information(self, tr.ERROR, tr.GM_ERROR.format(error))
+            return
+        gamemaker_dialog = GameMakerDissectDialog(self, runtime)
+        gamemaker_dialog.add_to_table_requested.connect(
+            lambda description, address, value_type: self.parent().add_entry_to_addresstable(description, address, value_type)
+        )
+        gamemaker_dialog.show()
 
     def _mono_breakpoint(self, address: object) -> None:
         if not debugcore.add_breakpoint(hex(int(address))):

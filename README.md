@@ -51,6 +51,9 @@ Read [Features](#features) part of the project to see what is done and [Roadmap]
   * **Find Instances:** Locate live instances of a class in the target process
   * **Invoke Methods:** Call methods directly on a chosen instance and inspect the returned value
   * **Export to Structures:** Turn a dissected class into a PINCE structure for reuse
+- **GameMaker Dissection**
+  * Browse the globals and live instances of games made with GameMaker (VM and YYC builds, tested with 2023.x and 2024.x runners) along with their variables, and drill into arrays and structs. Accessible from **`Tools -> Dissect GameMaker`** in the MemoryView window. Nothing is injected, the runner's structures are found by reading memory. Currently supports 64-bit Windows games running under WINE/Proton
+  * **Add to address list:** Real, integer, boolean and string variables and array elements are added with the matching value type, array elements as pointer chains that follow the array when the game reallocates it
 - **Structures:** Define and view memory structures with named, typed members. Build them by hand or generate them automatically from a dissected Mono/IL2CPP class, then overlay them on any address to inspect memory through the structure
 - **Debugging**
   * Has basic debugging features such as stepping, stepping over, execute till return, break, continue. Also has breakpoints, watchpoints and breakpoint conditions. Has advanced debugging utilities such as Watchpoint/Breakpoint Tracking and Tracing
